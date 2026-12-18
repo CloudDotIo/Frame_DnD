@@ -1,0 +1,236 @@
+/* ==========================================================================
+   BASE STYLES, INLINE SVG NOISE TEXTURE & MICRO-INTERACTIONS
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color-scheme: var(--color-scheme);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Global Subtle Paper/Stone Grain Overlay (0 KB external, inline SVG feTurbulence) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  margin: 0;
+  font-weight: 600;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 2px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+/* Tactile Surface Helper */
+.arcane-surface {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.arcane-surface-interactive:hover {
+  border-color: var(--border-hover);
+}
+
+/* Keyframe Animations */
+@keyframes critical-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 18px 2px rgba(225, 29, 72, 0.35);
+  }
+}
+
+@keyframes nat20-shimmer {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.8), inset 0 0 18px rgba(212, 175, 55, 0.35);
+    transform: scale(0.98);
+  }
+  45% {
+    box-shadow: 0 0 28px 6px rgba(212, 175, 55, 0.5), inset 0 0 24px rgba(212, 175, 55, 0.25);
+    transform: scale(1.02);
+  }
+  100% {
+    box-shadow: 0 0 12px 1px rgba(212, 175, 55, 0.28);
+    transform: scale(1);
+  }
+}
+
+@keyframes nat1-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-5px) rotate(-0.8deg);
+  }
+  36% {
+    transform: translateX(5px) rotate(0.8deg);
+  }
+  54% {
+    transform: translateX(-4px);
+  }
+  72% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes dice-tumble {
+  0% {
+    transform: rotate(-180deg) scale(0.65);
+    opacity: 0.4;
+  }
+  65% {
+    transform: rotate(14deg) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-critical {
+  animation: critical-pulse 1.8s infinite;
+}
+
+.anim-nat20 {
+  animation: nat20-shimmer 0.85s ease-out forwards;
+  border-color: var(--accent-brass) !important;
+}
+
+.anim-nat1 {
+  animation: nat1-shake 0.48s ease-in-out;
+  border-color: var(--danger) !important;
+}
+
+.anim-tumble {
+  animation: dice-tumble 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.1);
+}
+
+.anim-fade-up {
+  animation: fade-up 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-critical,
+  .anim-nat20,
+  .anim-nat1,
+  .anim-tumble,
+  .anim-fade-up {
+    animation: none !important;
+  }
+}
+
+/* Printable Character Sheet Mode */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  body::before,
+  .no-print {
+    display: none !important;
+  }
+  .arcane-surface {
+    background: #ffffff !important;
+    border: 1px solid #888 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
